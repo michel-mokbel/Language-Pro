@@ -1,6 +1,6 @@
 "use client";
 // #region agent log
-try{const logData={location:'globe-client.tsx:1',message:'Module evaluation started',data:{hasWindow:typeof window!=='undefined',hasReact:typeof React!=='undefined',hasDocument:typeof document!=='undefined'},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'E'};fetch('http://127.0.0.1:7246/ingest/264bff47-9df1-48c7-84c5-ceefc0f06a99',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(logData)}).catch(()=>{});}catch(e){}
+try{const logData={location:'globe-client.tsx:1',message:'Module evaluation started',data:{hasWindow:typeof window!=='undefined',hasDocument:typeof document!=='undefined'},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'E'};fetch('http://127.0.0.1:7246/ingest/264bff47-9df1-48c7-84c5-ceefc0f06a99',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(logData)}).catch(()=>{});}catch(e){}
 // #endregion
 import { useEffect, useRef, useState } from "react";
 // #region agent log
@@ -11,7 +11,7 @@ import ThreeGlobe from "three-globe";
 // #region agent log
 try{const logData={location:'globe-client.tsx:before-r3f-import',message:'About to import @react-three/fiber',data:{hasThree:typeof Color!=='undefined',hasThreeGlobe:typeof ThreeGlobe!=='undefined'},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'B'};fetch('http://127.0.0.1:7246/ingest/264bff47-9df1-48c7-84c5-ceefc0f06a99',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(logData)}).catch(()=>{});}catch(e){}
 // #endregion
-import { useThree, Object3DNode, Canvas, extend } from "@react-three/fiber";
+import { useThree, Canvas, extend, type ThreeElement } from "@react-three/fiber";
 // #region agent log
 try{const logData={location:'globe-client.tsx:after-r3f-import',message:'@react-three/fiber imported',data:{hasUseThree:typeof useThree!=='undefined',hasCanvas:typeof Canvas!=='undefined',hasExtend:typeof extend!=='undefined'},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'C'};fetch('http://127.0.0.1:7246/ingest/264bff47-9df1-48c7-84c5-ceefc0f06a99',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(logData)}).catch(()=>{});}catch(e){}
 // #endregion
@@ -20,7 +20,7 @@ import countries from "@/lib/globe.json";
 
 declare module "@react-three/fiber" {
   interface ThreeElements {
-    threeGlobe: Object3DNode<ThreeGlobe, typeof ThreeGlobe>;
+    threeGlobe: ThreeElement<typeof ThreeGlobe>;
   }
 }
 
@@ -142,23 +142,35 @@ export function Globe({ globeConfig, data }: WorldProps) {
 
   const _buildData = () => {
     const arcs = data;
-    let points = [];
+    let points: { size: number; order: number; color: (t: number) => string; lat: number; lng: number }[] = [];
     for (let i = 0; i < arcs.length; i++) {
       const arc = arcs[i];
+      const startLat = Number(arc.startLat);
+      const startLng = Number(arc.startLng);
+      const endLat = Number(arc.endLat);
+      const endLng = Number(arc.endLng);
+      if (
+        !Number.isFinite(startLat) ||
+        !Number.isFinite(startLng) ||
+        !Number.isFinite(endLat) ||
+        !Number.isFinite(endLng)
+      ) {
+        continue;
+      }
       const rgb = hexToRgb(arc.color) as { r: number; g: number; b: number };
       points.push({
         size: defaultProps.pointSize,
         order: arc.order,
         color: (t: number) => `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${1 - t})`,
-        lat: arc.startLat,
-        lng: arc.startLng,
+        lat: startLat,
+        lng: startLng,
       });
       points.push({
         size: defaultProps.pointSize,
         order: arc.order,
         color: (t: number) => `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${1 - t})`,
-        lat: arc.endLat,
-        lng: arc.endLng,
+        lat: endLat,
+        lng: endLng,
       });
     }
 
@@ -176,39 +188,77 @@ export function Globe({ globeConfig, data }: WorldProps) {
   };
 
   useEffect(() => {
-    if (globeRef.current && globeData) {
-      globeRef.current
-        .hexPolygonsData(countries.features)
-        .hexPolygonResolution(3)
-        .hexPolygonMargin(0.7)
-        .showAtmosphere(defaultProps.showAtmosphere)
-        .atmosphereColor(defaultProps.atmosphereColor)
-        .atmosphereAltitude(defaultProps.atmosphereAltitude)
-        .hexPolygonColor((e) => {
-          return defaultProps.polygonColor;
-        });
+    if (!globeRef.current || !globeData) return;
+    const globe = globeRef.current;
+
+    // Recursively ensure all coordinate numbers are finite and in valid range (prevents BufferGeometry NaN)
+    function allCoordsValid(coords: unknown): boolean {
+      if (coords == null) return false;
+      if (Array.isArray(coords)) {
+        if (coords.length === 0) return false;
+        const first = coords[0];
+        if (typeof first === "number") {
+          return coords.every(
+            (n) => typeof n === "number" && Number.isFinite(n) && n >= -1e4 && n <= 1e4
+          );
+        }
+        return coords.every((c) => allCoordsValid(c));
+      }
+      return false;
+    }
+
+    try {
+      // Clear any previous geometry first so we never leave invalid data attached
+      globe.hexPolygonsData([]);
+      globe.pointsData([]);
+      globe.arcsData([]);
+      globe.ringsData([]);
+
+      const validFeatures =
+        countries?.features?.filter((f: { geometry?: { coordinates?: unknown } }) => {
+          const coords = f?.geometry?.coordinates;
+          if (coords == null) return false;
+          if (!allCoordsValid(coords)) return false;
+          const flat = Array.isArray(coords) ? coords.flat(Infinity) : [coords];
+          const nums = flat.filter((x): x is number => typeof x === "number");
+          return nums.length >= 4 && nums.every((n) => Number.isFinite(n));
+        }) ?? [];
+
+      if (validFeatures.length > 0) {
+        globe
+          .hexPolygonsData(validFeatures)
+          .hexPolygonResolution(3)
+          .hexPolygonMargin(0.7)
+          .showAtmosphere(defaultProps.showAtmosphere)
+          .atmosphereColor(defaultProps.atmosphereColor)
+          .atmosphereAltitude(defaultProps.atmosphereAltitude)
+          .hexPolygonColor(() => defaultProps.polygonColor);
+      }
       startAnimation();
+    } catch (_) {
+      globe.hexPolygonsData([]);
+      globe.pointsData([]);
+      globe.arcsData([]);
+      globe.ringsData([]);
     }
   }, [globeData]);
 
   const startAnimation = () => {
     if (!globeRef.current || !globeData) return;
 
-    // Validate data to prevent NaN errors
+    const clampLat = (n: number) => (Number.isFinite(n) ? Math.max(-90, Math.min(90, n)) : 0);
+    const clampLng = (n: number) => (Number.isFinite(n) ? Math.max(-180, Math.min(180, n)) : 0);
+
     const validData = data.filter((d) => {
       const startLat = Number(d.startLat);
       const startLng = Number(d.startLng);
       const endLat = Number(d.endLat);
       const endLng = Number(d.endLng);
       return (
-        !isNaN(startLat) &&
-        !isNaN(startLng) &&
-        !isNaN(endLat) &&
-        !isNaN(endLng) &&
-        isFinite(startLat) &&
-        isFinite(startLng) &&
-        isFinite(endLat) &&
-        isFinite(endLng)
+        Number.isFinite(startLat) &&
+        Number.isFinite(startLng) &&
+        Number.isFinite(endLat) &&
+        Number.isFinite(endLng)
       );
     });
 
@@ -216,22 +266,10 @@ export function Globe({ globeConfig, data }: WorldProps) {
 
     globeRef.current
       .arcsData(validData)
-      .arcStartLat((d) => {
-        const val = Number((d as { startLat: number }).startLat);
-        return isNaN(val) ? 0 : val;
-      })
-      .arcStartLng((d) => {
-        const val = Number((d as { startLng: number }).startLng);
-        return isNaN(val) ? 0 : val;
-      })
-      .arcEndLat((d) => {
-        const val = Number((d as { endLat: number }).endLat);
-        return isNaN(val) ? 0 : val;
-      })
-      .arcEndLng((d) => {
-        const val = Number((d as { endLng: number }).endLng);
-        return isNaN(val) ? 0 : val;
-      })
+      .arcStartLat((d) => clampLat(Number((d as { startLat: number }).startLat)))
+      .arcStartLng((d) => clampLng(Number((d as { startLng: number }).startLng)))
+      .arcEndLat((d) => clampLat(Number((d as { endLat: number }).endLat)))
+      .arcEndLng((d) => clampLng(Number((d as { endLng: number }).endLng)))
       .arcColor((e: any) => (e as { color: string }).color || "#ffffff")
       .arcAltitude((e) => {
         const val = Number((e as { arcAlt: number }).arcAlt);
@@ -248,8 +286,17 @@ export function Globe({ globeConfig, data }: WorldProps) {
       .arcDashGap(15)
       .arcDashAnimateTime((e) => defaultProps.arcTime);
 
+    const safePoints = globeData.filter(
+      (p) =>
+        Number.isFinite(p.lat) &&
+        Number.isFinite(p.lng) &&
+        p.lat >= -90 &&
+        p.lat <= 90 &&
+        p.lng >= -180 &&
+        p.lng <= 180
+    );
     globeRef.current
-      .pointsData(validData)
+      .pointsData(safePoints)
       .pointColor((e) => (e as { color: string }).color || "#ffffff")
       .pointsMerge(true)
       .pointAltitude(0.0)

@@ -1,16 +1,16 @@
 "use client";
-import Link from "next/link";
+import { Link, usePathname } from "@/i18n/navigation";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 
 type Props = {
   label: string;
-  iconSrc: string;
+  iconSrc?: string;
+  icon?: React.ReactNode;
   href: string;
 };
 
-export const SidebarItem = ({ label, iconSrc, href }: Props) => {
+export const SidebarItem = ({ label, iconSrc, icon, href }: Props) => {
   const pathname = usePathname();
   const active = pathname === href;
 
@@ -21,13 +21,19 @@ export const SidebarItem = ({ label, iconSrc, href }: Props) => {
       asChild
     >
       <Link href={href}>
-        <Image
-          src={iconSrc}
-          alt={label}
-          className="mr-5"
-          height={32}
-          width={32}
-        />
+        {icon ? (
+          <span className="mr-5 rtl:ml-5 rtl:mr-0 flex shrink-0 [&>svg]:size-8">
+            {icon}
+          </span>
+        ) : iconSrc ? (
+          <Image
+            src={iconSrc}
+            alt={label}
+            className="mr-5 rtl:ml-5 rtl:mr-0"
+            height={32}
+            width={32}
+          />
+        ) : null}
         {label}
       </Link>
     </Button>

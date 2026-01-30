@@ -1,14 +1,14 @@
 # Contributing Guidelines
 
-Thank you for considering contributing to the **LEAF** project! We appreciate your help in making this language learning platform even better. Here are some guidelines to follow when contributing:
+Thank you for considering contributing to the **Language Pro** project! We appreciate your help in making this language learning platform even better. Here are some guidelines to follow when contributing:
 
 ## Getting Started
 
 1. Fork the repository and clone it to your local machine:
 
    ```bash
-   git clone https://github.com/SudoKMaar/leaf.git
-   cd leaf
+   git clone https://github.com/SudoMobi App Tech/Language Pro.git
+   cd Language Pro
    ```
 
 2. Install dependencies:
@@ -48,7 +48,7 @@ Thank you for considering contributing to the **LEAF** project! We appreciate yo
 
 ## Reporting Issues
 
-If you encounter any bugs or have suggestions for improvements, please open an issue on the [issue tracker](https://github.com/SudoKMaar/leaf/issues).
+If you encounter any bugs or have suggestions for improvements, please open an issue on the [issue tracker](https://github.com/SudoMobi App Tech/Language Pro/issues).
 
 ## Code of Conduct
 

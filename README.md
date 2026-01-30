@@ -1,8 +1,8 @@
-# LEAF: Full-stack Duolingo Clone Web Application
+# Language Pro: Full-stack Duolingo Clone Web Application
 
-![LEAF Logo](/public/logo.webp)
+![Language Pro Logo](/public/logo.webp)
 
-LEAF is a language learning platform inspired by Duolingo. It allows users to learn and practice languages through interactive exercises, quizzes, and gamified experiences. The application is built using modern technologies and follows best practices for scalability and maintainability.
+Language Pro is a language learning platform inspired by Duolingo. It allows users to learn and practice languages through interactive exercises, quizzes, and gamified experiences. The application is built using modern technologies and follows best practices for scalability and maintainability.
 
 ## Features
 
@@ -31,13 +31,13 @@ LEAF is a language learning platform inspired by Duolingo. It allows users to le
 1. Clone this repository:
 
    ```bash
-   git clone https://github.com/SudoKMaar/leaf.git
+   git clone https://github.com/SudoMobi App Tech/Language Pro.git
    ```
 
 2. Install dependencies:
 
    ```bash
-   cd leaf
+   cd Language Pro
    npm install
    ```
 

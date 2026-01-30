@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { getLocale } from "next-intl/server";
 import { revalidatePath } from "next/cache";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { and, eq } from "drizzle-orm";
@@ -36,7 +37,7 @@ export const upsertUserProgress = async (courseId: number) => {
 
     revalidatePath("/courses");
     revalidatePath("/learn");
-    redirect("/learn");
+    redirect(`/${await getLocale()}/learn`);
   }
 
   await db.insert(userProgress).values({
@@ -48,7 +49,7 @@ export const upsertUserProgress = async (courseId: number) => {
 
   revalidatePath("/courses");
   revalidatePath("/learn");
-  redirect("/learn");
+  redirect(`/${await getLocale()}/learn`);
 };
 
 export const reduceHearts = async (ChallengeId: number) => {

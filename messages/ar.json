@@ -1,0 +1,30 @@
+{
+  "nav": {
+    "home": "الرئيسية",
+    "learn": "تعلم",
+    "leaderboard": "لوحة المتصدرين",
+    "quests": "المهام",
+    "shop": "المتجر",
+    "viewAll": "عرض الكل"
+  },
+  "home": {
+    "login": "تسجيل الدخول",
+    "getStarted": "ابدأ",
+    "continueLearning": "متابعة التعلم",
+    "alreadyHaveAccount": "لديك حساب بالفعل",
+    "heroSubtext": "أتقن لغات جديدة، عزز مهاراتك واكشف إمكاناتك",
+    "heroTitle": "اكتشف إمكاناتك، لغة بلغة مع Language Pro",
+    "startJourney": "ابدأ رحلتك اللغوية"
+  },
+  "common": {
+    "loading": "جاري التحميل..."
+  },
+  "promo": {
+    "upgradeToPro": "ترقية للاحترافية",
+    "upgradeToday": "ترقية اليوم",
+    "getUnlimited": "احصل على قلوب غير محدودة والمزيد"
+  },
+  "quests": {
+    "title": "المهام"
+  }
+}

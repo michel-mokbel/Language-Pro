@@ -3,6 +3,8 @@ import { Nunito } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Toaster } from "@/components/ui/sonner";
 import { ExitModal } from "@/components/modals/exit-modal";
+import { DebugConsoleCapture } from "@/components/debug-console-capture";
+import { LocaleHtmlAttributes } from "@/components/locale-html-attributes";
 import "./globals.css";
 import HeartsModal from "@/components/modals/heart-modal";
 
@@ -15,27 +17,27 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_URL || "http://localhost:3000"),
   title: {
-    default: "LEAF by KMaar",
-    template: "%s - LEAF by KMaar",
+    default: "Language Pro by Mobi App Tech",
+    template: "%s - Language Pro by Mobi App Tech",
   },
   description:
-    "Dive into the world of languages with Leaf. Master new languages, enhance your skills, and unfold your potential. Start your linguistic journey with Leaf today!",
+    "Dive into the world of languages with Language Pro. Master new languages, enhance your skills, and unfold your potential. Start your linguistic journey with Language Pro today!",
   twitter: {
     card: "summary_large_image",
   },
   verification: {
     google: "w3roI87t-dIyKe7ReAdSWUVpWCe7K1pP_EXUidsZ3xI",
-    me: "KMaar",
+    me: "Mobi App Tech",
   },
   keywords: [
     "reactjs",
     "nextjs",
     "vercel",
     "react",
-    "Abhishek Kumar",
-    "KMaar",
-    "LEAF",
-    "KMaar Miscellaneous Studio",
+    "Mobi App Tech",
+    "Mobi App Tech",
+    "Language Pro",
+    "Mobi App Tech Miscellaneous Studio",
     "duolingo-clone",
     "learn-language",
     "shadcn",
@@ -67,8 +69,8 @@ export const metadata: Metadata = {
     "css",
   ],
   authors: {
-    name: "Abhishek Kumar",
-    url: "https://kmaar.vercel.app/",
+    name: "Mobi App Tech",
+    url: "https://Mobi App Tech.vercel.app/",
   },
 };
 
@@ -90,6 +92,8 @@ export default function RootLayout({
     >
       <html lang="en">
         <body className={font.className}>
+          <LocaleHtmlAttributes />
+          <DebugConsoleCapture />
           <Toaster theme="light" richColors closeButton />
           <ExitModal />
           <HeartsModal />

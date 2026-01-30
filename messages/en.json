@@ -1,0 +1,30 @@
+{
+  "nav": {
+    "home": "Home",
+    "learn": "Learn",
+    "leaderboard": "Leaderboard",
+    "quests": "Quests",
+    "shop": "Shop",
+    "viewAll": "View all"
+  },
+  "home": {
+    "login": "Login",
+    "getStarted": "Get Started",
+    "continueLearning": "Continue Learning",
+    "alreadyHaveAccount": "I already have an account",
+    "heroSubtext": "Master new languages, enhance your skills and unfold your potential",
+    "heroTitle": "Unfold Your Potential, Language by Language with Language Pro",
+    "startJourney": "Start your linguistic journey"
+  },
+  "common": {
+    "loading": "Loading..."
+  },
+  "promo": {
+    "upgradeToPro": "Upgrade to pro",
+    "upgradeToday": "Upgrade today",
+    "getUnlimited": "Get unlimited hearts and more"
+  },
+  "quests": {
+    "title": "Quests"
+  }
+}

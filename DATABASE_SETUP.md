@@ -1,6 +1,6 @@
 # Database Setup Guide
 
-This guide will help you set up the PostgreSQL database for the LEAF application.
+This guide will help you set up the PostgreSQL database for the Language Pro application.
 
 ## Option 1: Using Neon (Recommended - Serverless PostgreSQL)
 
@@ -23,24 +23,24 @@ This guide will help you set up the PostgreSQL database for the LEAF application
 
 2. **Create a database:**
    ```bash
-   createdb leaf
+   createdb Language Pro
    ```
 
 3. **Add DATABASE_URL to .env.local:**
    ```bash
-   DATABASE_URL=postgresql://localhost:5432/leaf
+   DATABASE_URL=postgresql://localhost:5432/Language Pro
    ```
 
 ## Option 3: Using Docker PostgreSQL
 
 1. **Run PostgreSQL in Docker:**
    ```bash
-   docker run --name leaf-postgres -e POSTGRES_PASSWORD=password -e POSTGRES_DB=leaf -p 5432:5432 -d postgres:14
+   docker run --name Language Pro-postgres -e POSTGRES_PASSWORD=password -e POSTGRES_DB=Language Pro -p 5432:5432 -d postgres:14
    ```
 
 2. **Add DATABASE_URL to .env.local:**
    ```bash
-   DATABASE_URL=postgresql://postgres:password@localhost:5432/leaf
+   DATABASE_URL=postgresql://postgres:password@localhost:5432/Language Pro
    ```
 
 ## Setting Up the Database Schema

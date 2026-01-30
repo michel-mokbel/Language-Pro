@@ -5,11 +5,11 @@ import { Button } from "@/components/ui/moving-borders";
 export const teamDetails = [
   {
     id: 1,
-    title: "Abhishek Kumar",
-    desc: "Assisted in the development of LEAF using Next.js, enhancing interactivity and backend functanility",
+    title: "Mobi App Tech",
+    desc: "Assisted in the development of Language Pro using Next.js, enhancing interactivity and backend functanility",
     className: "md:col-span-2",
-    thumbnail: "/kmaar.png",
-    alt: "Abhishek KMaar",
+    thumbnail: "/Mobi App Tech.png",
+    alt: "Abhishek Mobi App Tech",
   },
   {
     id: 2,

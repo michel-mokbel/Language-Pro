@@ -33,7 +33,7 @@ export const createStripeUrl = async () => {
         price_data: {
           currency: "INR",
           product_data: {
-            name: "LEAF Pro",
+            name: "Language Pro Pro",
             description: "Unlimited Hearts",
           },
           unit_amount: 50000,

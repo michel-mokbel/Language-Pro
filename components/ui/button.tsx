@@ -53,45 +53,41 @@ export interface ButtonProps
   asChild?: boolean;
 }
 
-// List of non-HTML props that should be filtered out (from Clerk, etc.)
+// Props that must never reach the DOM (Clerk and similar). Blacklist so they are never forwarded.
 const NON_HTML_PROPS = new Set([
-  'afterSignInUrl',
-  'afterSignUpUrl',
-  'afterSignOutUrl',
-  'mode',
-  'forceRedirectUrl',
-  'redirectUrl',
+  "afterSignInUrl",
+  "afterSignUpUrl",
+  "afterSignOutUrl",
+  "mode",
+  "forceRedirectUrl",
+  "redirectUrl",
+  "signInUrl",
+  "signUpUrl",
 ]);
+
+function isClerkOrInvalidProp(key: string): boolean {
+  if (NON_HTML_PROPS.has(key)) return true;
+  const lower = key.toLowerCase();
+  return (
+    (lower.includes("sign") && (lower.includes("url") || lower.includes("mode"))) ||
+    lower.includes("redirecturl") ||
+    (key.startsWith("after") && lower.includes("url"))
+  );
+}
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "button";
-    
-    // Filter out non-HTML props that might be passed from parent components (Clerk, etc.)
-    const safeProps = Object.fromEntries(
-      Object.entries(props).filter(([key]) => {
-        // Always allow standard HTML attributes
-        if (key.startsWith('data-') || key.startsWith('aria-') || key === 'className' || key === 'ref') {
-          return true;
-        }
-        // Filter out known non-HTML props
-        if (NON_HTML_PROPS.has(key)) {
-          return false;
-        }
-        // Filter out any camelCase prop that contains 'sign' and ('url' or 'mode')
-        const lowerKey = key.toLowerCase();
-        if (lowerKey.includes('sign') && (lowerKey.includes('url') || lowerKey.includes('mode'))) {
-          return false;
-        }
-        return true;
-      })
-    ) as React.ButtonHTMLAttributes<HTMLButtonElement>;
-    
+    const safeProps = { ...props } as Record<string, unknown>;
+    Object.keys(safeProps).forEach((key) => {
+      if (isClerkOrInvalidProp(key)) delete safeProps[key];
+    });
+
     return (
       <Comp
         className={cn(buttonVariants({ variant, size, className }))}
         ref={ref}
-        {...safeProps}
+        {...(safeProps as React.ButtonHTMLAttributes<HTMLButtonElement>)}
       />
     );
   }

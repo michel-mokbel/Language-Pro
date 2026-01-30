@@ -1,16 +1,20 @@
+"use client";
 import Image from "next/image";
-import Link from "next/link";
-import { quests } from "@/app/(main)/quests/page";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
+import { quests } from "@/lib/quests";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 
 export const Quests = ({ points }: { points: number }) => {
+  const tNav = useTranslations("nav");
+  const tQuests = useTranslations("quests");
   return (
     <aside className="border-2 rounded-xl p-4 space-y-4">
       <div className="flex items-center justify-between w-full space-y-2">
-        <h3 className="font-bold text-lg">Quests</h3>
+        <h3 className="font-bold text-lg">{tQuests("title")}</h3>
         <Button variant="primaryOutline" className="w-full" size="lg">
-          <Link href="/quests">View all</Link>
+          <Link href="/quests">{tNav("viewAll")}</Link>
         </Button>
       </div>
       <ul className="w-full space-y-4">

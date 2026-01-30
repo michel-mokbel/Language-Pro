@@ -6,42 +6,45 @@ import { getIsAdmin } from "@/lib/admin";
 
 export const GET = async (
   _req: NextRequest,
-  { params }: { params: { courseId: number } }
+  { params }: { params: Promise<{ courseId: string }> }
 ) => {
-  const isAdmin = getIsAdmin();
+  const isAdmin = await getIsAdmin();
   if (!isAdmin) return new NextResponse("Unauthorized.", { status: 401 });
+  const { courseId } = await params;
   const data = await db.query.courses.findFirst({
-    where: eq(courses.id, params.courseId),
+    where: eq(courses.id, Number(courseId)),
   });
   return NextResponse.json(data);
 };
 
 export const PUT = async (
   req: NextRequest,
-  { params }: { params: { courseId: number } }
+  { params }: { params: Promise<{ courseId: string }> }
 ) => {
-  const isAdmin = getIsAdmin();
+  const isAdmin = await getIsAdmin();
   if (!isAdmin) return new NextResponse("Unauthorized.", { status: 401 });
+  const { courseId } = await params;
   const body = (await req.json()) as typeof courses.$inferSelect;
   const data = await db
     .update(courses)
     .set({
       ...body,
     })
-    .where(eq(courses.id, params.courseId))
+    .where(eq(courses.id, Number(courseId)))
     .returning();
   return NextResponse.json(data[0]);
 };
 
 export const DELETE = async (
   _req: NextRequest,
-  { params }: { params: { courseId: number } }
+  { params }: { params: Promise<{ courseId: string }> }
 ) => {
-  const isAdmin = getIsAdmin();
+  const isAdmin = await getIsAdmin();
   if (!isAdmin) return new NextResponse("Unauthorized.", { status: 401 });
+  const { courseId } = await params;
   const data = await db
     .delete(courses)
-    .where(eq(courses.id, params.courseId))
+    .where(eq(courses.id, Number(courseId)))
     .returning();
   return NextResponse.json(data[0]);
 };

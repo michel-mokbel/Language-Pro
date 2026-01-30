@@ -7,28 +7,28 @@ const testimonials = [
     name: "Harkirat Singh",
     title: "Software Developer",
     quote:
-      "LEAF has revolutionized my language learning journey. It's interactive, engaging, and truly makes learning easy and fun!",
+      "Language Pro has revolutionized my language learning journey. It's interactive, engaging, and truly makes learning easy and fun!",
     src: "/harkirat.jpg",
   },
   {
     name: "Aditya Vivek",
     title: "Digital Marketer",
     quote:
-      "With LEAF, I've been able to learn a new language in my spare time. The lessons are well-structured and the gamification aspect keeps me motivated.",
+      "With Language Pro, I've been able to learn a new language in my spare time. The lessons are well-structured and the gamification aspect keeps me motivated.",
     src: "/aditya.jpg",
   },
   {
     name: "Sonny Sangha",
     title: "Travel Blogger",
     quote:
-      "As a travel blogger, I'm constantly on the move. LEAF has made it possible for me to learn languages on-the-go. It's a game changer!",
+      "As a travel blogger, I'm constantly on the move. Language Pro has made it possible for me to learn languages on-the-go. It's a game changer!",
     src: "/sonny.jpg",
   },
   {
     name: "Vikash Maurya",
     title: "Student",
     quote:
-      "LEAF has made language learning so much more accessible. I love the interactive exercises and the leaderboard competition is a great motivator.",
+      "Language Pro has made language learning so much more accessible. I love the interactive exercises and the leaderboard competition is a great motivator.",
     src: "/vikash.jpg",
   },
 ];
