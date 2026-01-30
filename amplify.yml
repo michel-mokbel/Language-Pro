@@ -1,0 +1,28 @@
+# Amplify build spec for Next.js SSR.
+# Env vars set in Amplify Console are only available at build time by default.
+# Writing them to .env.production here makes them available to Next.js at runtime
+# (including Edge middleware where Clerk runs). Ensure CLERK_SECRET_KEY,
+# NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY, and any other needed vars are set in
+# App settings > Environment variables in the Amplify dashboard.
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm ci
+    build:
+      commands:
+        # Expose Amplify env vars to Next.js server and Edge runtime
+        - env | grep -e '^CLERK_' >> .env.production || true
+        - env | grep -e '^NEXT_PUBLIC_' >> .env.production || true
+        - env | grep -e '^DATABASE_URL=' >> .env.production || true
+        - env | grep -e '^STRIPE_' >> .env.production || true
+        - npm run build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
+      - .next/cache/**/*
