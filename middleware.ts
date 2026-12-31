@@ -14,6 +14,9 @@ const isPublicRoute = createRouteMatcher([
 ]);
 
 export default clerkMiddleware(async (auth, req: NextRequest) => {
+  // API handlers enforce admin or Stripe signature authorization themselves.
+  // Clerk must run to supply auth() context; do not locale-redirect JSON APIs.
+  if (req.nextUrl.pathname.startsWith("/api/")) return NextResponse.next();
   const intlResponse = intlMiddleware(req);
   if (intlResponse) {
     if (intlResponse.status === 307 || intlResponse.status === 308) {
@@ -31,5 +34,6 @@ export const config = {
     "/((?!api|_next|_vercel|.*\\..*).*)",
     "/",
     "/(en|ar)/:path*",
+    "/api/:path*",
   ],
 };
